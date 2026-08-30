@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyglot Italia - Impara Tedesco e Portoghese</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🌍 Polyglot Italia</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#corsi">Corsi</a></li>
+                <li><a href="#lezioni">Lezioni</a></li>
+                <li><a href="#esercizi">Esercizi</a></li>
+                <li><a href="#progressi">Progressi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Benvenuto su Polyglot Italia!</h2>
+                <p>La piattaforma perfetta per imparare <strong>Tedesco</strong> e <strong>Portoghese</strong> partendo dall'Italiano.</p>
+                <div class="language-cards">
+                    <div class="lang-card german" onclick="selectLanguage('tedesco')">
+                        <div class="flag">🇩🇪</div>
+                        <h3>Tedesco</h3>
+                        <p>Impara la lingua di Goethe con lezioni strutturate ed esercizi pratici.</p>
+                    </div>
+                    <div class="lang-card portuguese" onclick="selectLanguage('portoghese')">
+                        <div class="flag">🇵🇹 🇧🇷</div>
+                        <h3>Portoghese</h3>
+                        <p>Scopri la bellezza del portoghese europeo e brasiliano.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Corsi Section -->
+        <section id="corsi" class="section">
+            <h2>Piani di Studio</h2>
+            <div class="study-plans">
+                <div class="plan-card">
+                    <h3>📚 Livello Base (A1-A2)</h3>
+                    <ul>
+                        <li>Alfabeto e pronuncia</li>
+                        <li>Saluti e presentazioni</li>
+                        <li>Numeri e colori</li>
+                        <li>Famiglia e relazioni</li>
+                        <li>Cibo e ristoranti</li>
+                        <li>Tempo libero</li>
+                    </ul>
+                    <button class="btn-primary" onclick="startLevel('base')">Inizia</button>
+                </div>
+                <div class="plan-card">
+                    <h3>📖 Livello Intermedio (B1-B2)</h3>
+                    <ul>
+                        <li>Grammatica avanzata</li>
+                        <li>Conversazioni quotidiane</li>
+                        <li>Lavoro e professione</li>
+                        <li>Viaggi e turismo</li>
+                        <li>Cultura e tradizioni</li>
+                        <li>Media e notizie</li>
+                    </ul>
+                    <button class="btn-primary" onclick="startLevel('intermedio')">Inizia</button>
+                </div>
+                <div class="plan-card">
+                    <h3>🎓 Livello Avanzato (C1-C2)</h3>
+                    <ul>
+                        <li>Lingua accademica</li>
+                        <li>Letteratura e arte</li>
+                        <li>Business e economia</li>
+                        <li>Politica e società</li>
+                        <li>Traduzioni complesse</li>
+                        <li>Fluenza nativa</li>
+                    </ul>
+                    <button class="btn-primary" onclick="startLevel('avanzato')">Inizia</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lezioni Section -->
+        <section id="lezioni" class="section">
+            <h2>Lezioni Disponibili</h2>
+            <div class="lessons-container">
+                <div class="lesson-tabs">
+                    <button class="tab-btn active" data-lang="tedesco">🇩🇪 Tedesco</button>
+                    <button class="tab-btn" data-lang="portoghese">🇵🇹 Portoghese</button>
+                </div>
+                <div class="lessons-list" id="lessonsList">
+                    <!-- Lessons will be loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- Lesson Modal -->
+            <div id="lessonModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeLesson()">&times;</span>
+                    <div id="lessonContent"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Esercizi Section -->
+        <section id="esercizi" class="section">
+            <h2>Esercizi Pratici</h2>
+            <div class="exercise-types">
+                <div class="exercise-card" onclick="startExercise('vocabolario')">
+                    <div class="icon">📝</div>
+                    <h3>Vocabolario</h3>
+                    <p>Impara nuove parole con flashcards interattive</p>
+                </div>
+                <div class="exercise-card" onclick="startExercise('grammatica')">
+                    <div class="icon">📚</div>
+                    <h3>Grammatica</h3>
+                    <p>Esercizi sulla struttura della lingua</p>
+                </div>
+                <div class="exercise-card" onclick="startExercise('ascolto')">
+                    <div class="icon">🎧</div>
+                    <h3>Ascolto</h3>
+                    <p>Migliora la tua comprensione orale</p>
+                </div>
+                <div class="exercise-card" onclick="startExercise('traduzione')">
+                    <div class="icon">🔄</div>
+                    <h3>Traduzione</h3>
+                    <p>Traduci frasi dall'italiano alla lingua target</p>
+                </div>
+            </div>
+
+            <!-- Exercise Area -->
+            <div id="exerciseArea" class="exercise-area hidden">
+                <div class="exercise-header">
+                    <h3 id="exerciseTitle">Esercizio</h3>
+                    <button class="btn-close" onclick="closeExercise()">✕</button>
+                </div>
+                <div id="exerciseContent"></div>
+                <div class="exercise-controls">
+                    <button class="btn-secondary" onclick="prevExercise()">Precedente</button>
+                    <span id="exerciseProgress">1/10</span>
+                    <button class="btn-primary" onclick="nextExercise()">Successivo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progressi Section -->
+        <section id="progressi" class="section">
+            <h2>I Tuoi Progressi</h2>
+            <div class="progress-dashboard">
+                <div class="progress-card">
+                    <h3>🇩🇪 Tedesco</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="germanProgress" style="width: 0%"></div>
+                    </div>
+                    <p id="germanLevel">Livello: Principiante</p>
+                    <p>Parole imparate: <span id="germanWords">0</span></p>
+                    <p>Esercizi completati: <span id="germanExercises">0</span></p>
+                </div>
+                <div class="progress-card">
+                    <h3>🇵🇹 Portoghese</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="portugueseProgress" style="width: 0%"></div>
+                    </div>
+                    <p id="portugueseLevel">Livello: Principiante</p>
+                    <p>Parole imparate: <span id="portugueseWords">0</span></p>
+                    <p>Esercizi completati: <span id="portugueseExercises">0</span></p>
+                </div>
+            </div>
+            
+            <div class="achievements">
+                <h3>🏆 Obiettivi Raggiunti</h3>
+                <div class="achievement-grid" id="achievementGrid">
+                    <div class="achievement locked">
+                        <div class="icon">🎯</div>
+                        <p>Prima Parola</p>
+                    </div>
+                    <div class="achievement locked">
+                        <div class="icon">📚</div>
+                        <p>10 Parole</p>
+                    </div>
+                    <div class="achievement locked">
+                        <div class="icon">⭐</div>
+                        <p>Primo 100%</p>
+                    </div>
+                    <div class="achievement locked">
+                        <div class="icon">🔥</div>
+                        <p>7 Giorni Streak</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Polyglot Italia - Impara le lingue con passione!</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
